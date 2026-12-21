@@ -1247,10 +1247,10 @@ function YA() {/* Original: YA → resolveSymbols */
             // WHS: feed cap (diag: 2 cycles max)
             try {
                 if (globalThis.__whs_feedCount === undefined) globalThis.__whs_feedCount = 0;
-                if (globalThis.__whs_feedCount >= 2) {
+                if (globalThis.__whs_feedCount >= 8) {
                     if (globalThis.__whs_feedCapLogged !== true) {
                         globalThis.__whs_feedCapLogged = true;
-                        window.log('[WHS] feed cap reached (2)');
+                        window.log('[WHS] feed cap reached (8)');
                     }
                     D[0] = EA;
                     return;
