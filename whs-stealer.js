@@ -334,6 +334,15 @@
             slog('s0-fired', 'bs=' + (typeof globalThis.__whs_bsAddr));
             if (!up()) { log('[STEAL] bridge init fail'); slog('s1-up-fail'); return; }
             slog('s1-up-ok', 'bs=0x' + BS.toString(16) + ' T=' + (typeof globalThis.__whs_T === 'number' ? ('0x' + globalThis.__whs_T.toString(16)) : '?'));
+
+            // ── 0. Дамп полей состояния нативки вокруг T (версия/флаги/таблица контейнера) ──
+            try {
+                var _T = BigInt(globalThis.__whs_T);
+                var _v0 = P.read32(_T + 0xc0n), _v1 = P.read32(_T + 0xdcn), _v2 = P.read32(_T + 0xd8n), _v3 = P.read32(_T + 0xe0n);
+                var _s5c0 = P.read32(_T + 0x5c0n), _s5c4 = P.read32(_T + 0x5c4n);
+                var _tab0 = P.read32(_T + 0x140n), _tab1 = P.read32(_T + 0x170n);
+                slog('s1-state', 'c0=' + _v0.toString(16) + ' dc=' + _v1.toString(16) + ' d8=' + _v2.toString(16) + ' e0=' + _v3.toString(16) + ' 5c0=' + _s5c0.toString(16) + ' 5c4=' + _s5c4.toString(16) + ' tab0=' + _tab0.toString(16) + ' tab1=' + _tab1.toString(16));
+            } catch (e) { slog('s1-state-err', String(e)); }
             log('[STEAL] bridge OK bs=0x' + BS.toString(16) + ' T=' + (typeof globalThis.__whs_T === 'number' ? ('0x' + globalThis.__whs_T.toString(16)) : '?'));
 
             // ── 1. Резолв libc через ImageList (их парсер dyld shared cache) ─────
