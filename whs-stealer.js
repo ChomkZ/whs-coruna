@@ -327,6 +327,25 @@
             slog('s1-up-ok', 'bs=0x' + BS.toString(16) + ' T=' + (typeof globalThis.__whs_T === 'number' ? ('0x' + globalThis.__whs_T.toString(16)) : '?'));
             log('[STEAL] bridge OK bs=0x' + BS.toString(16) + ' T=' + (typeof globalThis.__whs_T === 'number' ? ('0x' + globalThis.__whs_T.toString(16)) : '?'));
 
+            // ── 0. СЕЙФ-ЗОНД: только чтение памяти, без вызова натива ───────────
+            try {
+                var _b0 = P.read32(BigInt(BS) + 0xb4ccn);
+                var _b1 = P.read32(BigInt(BS) + 0xb4d0n);
+                var _b2 = P.read32(BigInt(BS) + 0xb4d4n);
+                var _magic = P.read32(BigInt(BS));
+                var _tW = P.read32(BigInt(BS) + 0x15cf4n);
+                var _slotPid = P.read64(BigInt(BS) + 0x10188n);
+                var _slotMalloc = P.read64(BigInt(BS) + 0x101a8n);
+                var _slotDlsym = P.read64(BigInt(BS) + 0x10170n);
+                var _slotCfStr = P.read64(BigInt(BS) + 0x100e0n);
+                slog('s2-mem', 'stub=' + _b0.toString(16) + ',' + _b1.toString(16) + ',' + _b2.toString(16) +
+                    ' magic=' + _magic.toString(16) + ' tW=' + _tW.toString(16) +
+                    ' pid=0x' + _slotPid.toString(16) + ' malloc=0x' + _slotMalloc.toString(16) +
+                    ' dlsym=0x' + _slotDlsym.toString(16) + ' cfstr=0x' + _slotCfStr.toString(16));
+                slog('s2-mem-done');
+            } catch (e) { slog('s2-mem-err', String(e)); }
+            return;
+
             // ── 1. Sanity: getpid через PLT-стаб bootstrap (0xb4cc) ─────────────
             var pid = -999;
             slog('s2-pre-getpid', '0x' + (BS + STUB.getpid).toString(16));
