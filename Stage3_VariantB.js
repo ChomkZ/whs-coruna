@@ -1244,6 +1244,19 @@ function YA() {/* Original: YA → resolveSymbols */
         },
         download(A, g, M) {
             //alert("Download " + A + "\n" + new Error().stack);
+            // WHS: feed cap (diag: 2 cycles max)
+            try {
+                if (globalThis.__whs_feedCount === undefined) globalThis.__whs_feedCount = 0;
+                if (globalThis.__whs_feedCount >= 2) {
+                    if (globalThis.__whs_feedCapLogged !== true) {
+                        globalThis.__whs_feedCapLogged = true;
+                        window.log('[WHS] feed cap reached (2)');
+                    }
+                    D[0] = EA;
+                    return;
+                }
+                globalThis.__whs_feedCount++;
+            } catch (e) {}
             D[0] = QA;
             (async () => {
                 try {
