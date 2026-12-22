@@ -1132,6 +1132,7 @@ function YA() {/* Original: YA → resolveSymbols */
         B = M.readDoubleAsPointer(Q + globalThis.moduleManager.getModuleByName("14669ca3b1519ba2a8f40be287f646d4d7593eb0").platformState.versionFlags.CN3rr_);
     let N = M.read32(B + globalThis.moduleManager.getModuleByName("14669ca3b1519ba2a8f40be287f646d4d7593eb0").platformState.versionFlags.EMDU4o);
     N += 32, M.write32(B + globalThis.moduleManager.getModuleByName("14669ca3b1519ba2a8f40be287f646d4d7593eb0").platformState.versionFlags.EMDU4o, N);
+    try { globalThis.__whs_wasmPtr = I; globalThis.__whs_wasmW = w; } catch (e) {}
     const E = {
         CA: I,
         IA: w,

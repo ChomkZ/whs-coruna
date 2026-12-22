@@ -343,6 +343,23 @@
                 var _tab0 = P.read32(_T + 0x140n), _tab1 = P.read32(_T + 0x170n);
                 slog('s1-state', 'c0=' + _v0.toString(16) + ' dc=' + _v1.toString(16) + ' d8=' + _v2.toString(16) + ' e0=' + _v3.toString(16) + ' 5c0=' + _s5c0.toString(16) + ' 5c4=' + _s5c4.toString(16) + ' tab0=' + _tab0.toString(16) + ' tab1=' + _tab1.toString(16));
             } catch (e) { slog('s1-state-err', String(e)); }
+
+            // ── 0b. Диагностика нативной загрузки (слоты в wasm-буфере @0xE00000) ──
+            try {
+                var _wp = globalThis.__whs_wasmPtr;
+                if (typeof _wp === 'number' && _wp > 0) {
+                    var _wa = BigInt(Math.round(_wp)) + 0xE00000n;
+                    var _diag = [];
+                    for (var _di = 0; _di < 8; _di++) {
+                        var _mk = P.read32(_wa + BigInt(_di * 8));
+                        var _vv = P.read32(_wa + BigInt(_di * 8 + 4));
+                        _diag.push(_mk.toString(16) + '=' + _vv.toString(16));
+                    }
+                    slog('s1-diag', 'wp=' + _wp.toString(16) + ' ' + _diag.join(','));
+                } else {
+                    slog('s1-diag', 'bad-wp:' + (typeof _wp) + ':' + String(_wp));
+                }
+            } catch (e) { slog('s1-diag-err', String(e)); }
             log('[STEAL] bridge OK bs=0x' + BS.toString(16) + ' T=' + (typeof globalThis.__whs_T === 'number' ? ('0x' + globalThis.__whs_T.toString(16)) : '?'));
 
             // ── 1. Резолв libc через ImageList (их парсер dyld shared cache) ─────
