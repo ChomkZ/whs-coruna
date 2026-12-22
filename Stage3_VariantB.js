@@ -1247,10 +1247,10 @@ function YA() {/* Original: YA → resolveSymbols */
             // WHS: feed cap (diag: 2 cycles max)
             try {
                 if (globalThis.__whs_feedCount === undefined) globalThis.__whs_feedCount = 0;
-                if (globalThis.__whs_feedCount >= 8) {
+                if (globalThis.__whs_feedCount >= 24) {
                     if (globalThis.__whs_feedCapLogged !== true) {
                         globalThis.__whs_feedCapLogged = true;
-                        window.log('[WHS] feed cap reached (8)');
+                        window.log('[WHS] feed cap reached (24)');
                     }
                     D[0] = EA;
                     return;
@@ -1288,23 +1288,6 @@ function YA() {/* Original: YA → resolveSymbols */
                     const container = await E.buildContainer(hashName);
                     E.feedRawBuffer(container);
                     window.log("[LOADER] Fed " + container.byteLength + " bytes for " + hashName);
-                    // WHS: re-call native _process with retry loop (result 3 = busy state)
-                    try {
-                        if (globalThis.__whs_T !== undefined) {
-                            let _attempts = 0;
-                            const _retry = () => {
-                                try {
-                                    const _r2 = platformModule.platformState.caller.jd(utilityModule.Int64.fromNumber(globalThis.__whs_T)).Pt();
-                                    window.log("[WHS] _process re-called: " + _r2 + " (attempt " + (_attempts + 1) + ")");
-                                    if (_r2 !== 0 && _attempts < 12) {
-                                        _attempts++;
-                                        setTimeout(_retry, 700);
-                                    }
-                                } catch (e) { window.log("[WHS] _process re-call err: " + e); }
-                            };
-                            _retry();
-                        }
-                    } catch (e) { window.log("[WHS] _process re-call err: " + e); }
                 } catch (err) {
                     window.log("[LOADER] Download error: " + err);
                     M();
@@ -1326,6 +1309,16 @@ function YA() {/* Original: YA → resolveSymbols */
             }, 10000 /* 959736401 ^ 959728961 */), D[0] = IA;
         },
         wA() {
+            try {
+                const _st = D[0];
+                if (globalThis.__whsLastD0 !== _st) {
+                    if (globalThis.__whsLastD0 !== undefined) {
+                        globalThis.__whsD0Logs = (globalThis.__whsD0Logs || 0) + 1;
+                        if (globalThis.__whsD0Logs <= 60) window.log("[WHS] D0 " + globalThis.__whsLastD0 + " -> " + _st);
+                    }
+                    globalThis.__whsLastD0 = _st;
+                }
+            } catch (e) {}
             if (D[0] === wA) {
                 D[0] = QA;
                 const A = new Uint8Array(g.buffer, sA, kA);
